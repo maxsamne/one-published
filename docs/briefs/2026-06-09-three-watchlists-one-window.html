@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:wght@400;500&family=Azeret+Mono:wght@400;600&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f0e6; --surface:#fffdf8; --ink:#171717; --ink-muted:#777166;
+    --accent:#4d8fe8; --border:#e4ddd0; --tag-bg:#eaf3ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  html{
+    background:
+      linear-gradient(rgba(0,0,0,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,0,0,.03) 1px,transparent 1px),
+      var(--bg);
+    background-size:48px 48px,48px 48px,auto;
+    color:var(--ink);
+  }
+  body{
+    background:transparent;
+    font-family:"DM Sans",system-ui,sans-serif;
+    padding:32px;
+  }
+  main{
+    max-width:1120px;
+    margin:0 auto;
+    display:grid;
+    gap:24px;
+  }
+  .eyebrow{
+    font:600 12px/1.2 "Azeret Mono",monospace;
+    color:var(--accent);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  h1{
+    margin:6px 0 8px;
+    font:800 clamp(34px,5vw,58px)/.95 "Plus Jakarta Sans",system-ui,sans-serif;
+    letter-spacing:-.04em;
+  }
+  .lede{
+    margin:0;
+    max-width:70ch;
+    color:var(--ink-muted);
+    font-size:15px;
+    line-height:1.55;
+  }
+  .hero{
+    background:rgba(255,253,248,.86);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:28px;
+    display:grid;
+    gap:18px;
+    overflow:hidden;
+  }
+  .hero img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:14px;
+    display:block;
+    border:1px solid var(--border);
+  }
+  .sections{
+    display:grid;
+    gap:18px;
+  }
+  section{
+    background:rgba(255,253,248,.88);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:22px;
+    overflow:hidden;
+  }
+  section h2{
+    margin:0 0 14px;
+    font:700 13px/1 "Azeret Mono",monospace;
+    color:var(--ink-muted);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:14px;
+  }
+  li{
+    font-size:15px;
+    line-height:1.5;
+    color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  strong{font-weight:700}
+  a{
+    color:var(--ink);
+    text-decoration-thickness:1px;
+    text-underline-offset:2px;
+  }
+  .source{color:var(--ink-muted)}
+  footer{
+    font:400 12px/1.4 "Azeret Mono",monospace;
+    color:var(--ink-muted);
+    padding-bottom:4px;
+  }
+  @media (min-width: 860px){
+    .sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero{padding:30px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="eyebrow">venture capital / ai / macro · Tuesday June 9, 2026</div>
+    <h1>Three watchlists, one very narrow window.</h1>
+    <p class="lede">The sharpest signals from the last 72 hours: Europe is still producing the most interesting early-stage rounds, OpenAI is moving on IPO and economic-research signaling, and the market is watching whether AI capex and IPO optionality keep widening the gap between winners and everyone else.</p>
+    <img src="/one-published/images/brief-three-watchlists-one-window.png" alt="Textured editorial illustration of three pale watchlist panels on a gridded field">
+  </div>
+
+  <div class="sections">
+    <section>
+      <h2>VC rounds</h2>
+      <ul>
+        <li><strong>Alta Ares</strong> — <strong>€50m Series A</strong> in France; defense AI keeps attracting large European checks — <a href="https://altaares.ai" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://sifted.eu/articles/alta-ares-defence-tech-50m-round" target="_blank" rel="noopener">Sifted · Jun 9</a></span>.</li>
+        <li><strong>NewOrbit</strong> — <strong>$18.5m Series A</strong> in the UK; VLEO satellite hardware is getting funded as space infrastructure matures — <a href="https://neworbit.space" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://tech.eu/2026/06/08/neworbit-raises-185m-series-a-to-commercialise-vleo/" target="_blank" rel="noopener">Tech.eu · Jun 8</a></span>.</li>
+        <li><strong>GALVANY</strong> — <strong>€10m Seed</strong> in Germany; a profitable heat-pump platform is scaling into a still-hot industrial energy market — <a href="https://galvany.energy" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://www.eu-startups.com/2026/06/profitable-german-heat-pump-platform-galvany-closes-e10-million-seed-round-after-sevenfold-revenue-growth/" target="_blank" rel="noopener">EU-Startups · Jun 8</a></span>.</li>
+        <li><strong>Companion.energy</strong> — <strong>€7.8m Seed</strong> in Belgium; real-time industrial energy optimization is a practical wedge in Europe’s power-cost market — <a href="https://companion.energy" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://www.eu-startups.com/2026/06/ghents-companion-energy-raises-e7-8-million-to-help-large-enterprises-manage-energy-in-real-time/" target="_blank" rel="noopener">EU-Startups · Jun 8</a></span>.</li>
+        <li><strong>BeatpulseLabs</strong> — <strong>$1.8m Pre-seed</strong> in the UK; AI training-data bottlenecks are still pulling early capital — <a href="https://beatpulselabs.com" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://tech.eu/2026/06/08/beatpulselabs-raises-18m-pre-seed-to-scale-ai-training-data/" target="_blank" rel="noopener">Tech.eu · Jun 8</a></span>.</li>
+        <li><strong>Volteum</strong> — <strong>€2.5m Seed</strong> in Hungary; fleet EV software keeps drawing attention as operating costs matter more than pilots — <a href="https://volteum.com" target="_blank" rel="noopener">startup site</a> · <span class="source"><a href="https://tech.eu/2026/06/08/volteum-bags-eur25m-to-power-ev-and-mixed-fleet-operations/" target="_blank" rel="noopener">Tech.eu · Jun 8</a></span>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>AI news</h2>
+      <ul>
+        <li><strong>OpenAI confidential S-1</strong> — the company confirmed it has submitted a confidential draft S-1, keeping IPO timing open — <span class="source"><a href="https://openai.com/index/openai-submits-confidential-s-1/" target="_blank" rel="noopener">OpenAI · Jun 8</a></span>.</li>
+        <li><strong>OpenAI Economic Research Exchange</strong> — a new external research program aimed at measuring AI’s economic effects on labor, firms, and institutions — <span class="source"><a href="https://openai.com/index/economic-research-exchange/" target="_blank" rel="noopener">OpenAI · Jun 8</a></span>.</li>
+        <li><strong>“Built for broad benefit”</strong> — OpenAI laid out a third phase focused on making advanced AI abundant, affordable, safe, and useful; the memo also points to automation of research work — <span class="source"><a href="https://openai.com/index/built-for-broad-benefit/" target="_blank" rel="noopener">OpenAI · Jun 8</a></span>.</li>
+        <li><strong>Apple’s Siri overhaul</strong> — WWDC coverage says Siri is getting a more capable, app-aware, world-knowledge layer and deeper OS integration — <span class="source"><a href="https://techcrunch.com/2026/06/08/apples-long-awaited-ai-siri-overhaul-is-finally-here/" target="_blank" rel="noopener">TechCrunch · Jun 8</a></span>.</li>
+        <li><strong>Apple Intelligence expands</strong> — cross-app context and natural-language shortcut creation push AI closer to system control than chat — <span class="source"><a href="https://techcrunch.com/2026/06/08/wwdc-2026-everything-announced-on-siri-ai-ios-27-apple-intelligence-and-more/" target="_blank" rel="noopener">TechCrunch · Jun 8</a></span>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Markets / macro</h2>
+      <ul>
+        <li><strong>OpenAI’s S-1 signal matters beyond AI</strong> — it keeps the IPO window open for one of the most consequential private companies in tech, which matters for listing comps, late-stage marks, and AI sentiment — <span class="source"><a href="https://openai.com/index/openai-submits-confidential-s-1/" target="_blank" rel="noopener">OpenAI · Jun 8</a></span>.</li>
+        <li><strong>AI as a macro research topic</strong> — OpenAI’s research exchange is a reminder that the market debate is shifting from model quality to measured effects on productivity, labor, and regulation — <span class="source"><a href="https://openai.com/index/economic-research-exchange/" target="_blank" rel="noopener">OpenAI · Jun 8</a></span>.</li>
+        <li><strong>Apple’s AI push is a distribution story</strong> — if Siri becomes meaningfully more useful at the OS level, consumer AI usage may migrate from standalone apps to device-native workflows — <span class="source"><a href="https://techcrunch.com/2026/06/08/wwdc-2026-everything-announced-on-siri-ai-ios-27-apple-intelligence-and-more/" target="_blank" rel="noopener">TechCrunch · Jun 8</a></span>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>What to watch next: whether the Europe early-stage pace holds, and whether OpenAI’s IPO and research signaling turns into a broader valuation reset.</footer>
+</main>
+</body>
+</html>

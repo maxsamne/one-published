@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Yesterday Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fffdf8;
+      --ink: #262521;
+      --ink-muted: #7d786f;
+      --accent: #b35a1e;
+      --accent-dark: #7a3612;
+      --border: #e7e1d6;
+      --tag-bg: #f4ece3;
+      --shadow-soft: 0 12px 32px rgba(38, 37, 33, 0.04);
+      --grid-line: rgba(231, 225, 214, 0.4);
+      --article-bg: rgba(255, 253, 248, 0.7);
+      --article-shadow: var(--shadow-soft);
+      --glass-surface: rgba(255, 253, 248, 0.22);
+      --glass-edge: rgba(255, 255, 255, 0.4);
+      --glass-top: rgba(255, 255, 255, 0.7);
+      --glass-inset: rgba(255, 255, 255, 0.5);
+      --article-link-border: rgba(179, 90, 30, 0.35);
+      --article-link-hover-bg: rgba(179, 90, 30, 0.04);
+      --article-callout-bg: rgba(179, 90, 30, 0.06);
+      --article-hero-ink: #f8edd8;
+      --article-hero-muted: rgba(248, 237, 216, 0.78);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10100f;
+        --surface: #171716;
+        --ink: #f4efe6;
+        --ink-muted: #a8a295;
+        --accent: #d47a3a;
+        --accent-dark: #f0a36f;
+        --border: #2d2a24;
+        --tag-bg: #1f1d19;
+        --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.3);
+        --grid-line: rgba(255, 255, 255, 0.05);
+        --article-bg: var(--bg);
+        --article-shadow: none;
+        --glass-surface: rgba(16, 16, 15, 0.58);
+        --glass-edge: rgba(255, 255, 255, 0.16);
+        --glass-top: rgba(255, 255, 255, 0.35);
+        --glass-inset: rgba(255, 255, 255, 0.16);
+        --article-link-border: rgba(179, 90, 30, 0.35);
+        --article-link-hover-bg: rgba(179, 90, 30, 0.04);
+        --article-callout-bg: rgba(179, 90, 30, 0.06);
+        --article-hero-ink: #f8edd8;
+        --article-hero-muted: rgba(248, 237, 216, 0.78);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10100f;
+      --surface: #171716;
+      --ink: #f4efe6;
+      --ink-muted: #a8a295;
+      --accent: #d47a3a;
+      --accent-dark: #f0a36f;
+      --border: #2d2a24;
+      --tag-bg: #1f1d19;
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.3);
+      --grid-line: rgba(255, 255, 255, 0.05);
+      --article-bg: var(--bg);
+      --article-shadow: none;
+      --glass-surface: rgba(16, 16, 15, 0.58);
+      --glass-edge: rgba(255, 255, 255, 0.16);
+      --glass-top: rgba(255, 255, 255, 0.35);
+      --glass-inset: rgba(255, 255, 255, 0.16);
+      --article-link-border: rgba(179, 90, 30, 0.35);
+      --article-link-hover-bg: rgba(179, 90, 30, 0.04);
+      --article-callout-bg: rgba(179, 90, 30, 0.06);
+      --article-hero-ink: #f8edd8;
+      --article-hero-muted: rgba(248, 237, 216, 0.78);
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f5ef;
+      --surface: #fffdf8;
+      --ink: #262521;
+      --ink-muted: #7d786f;
+      --accent: #b35a1e;
+      --accent-dark: #7a3612;
+      --border: #e7e1d6;
+      --tag-bg: #f4ece3;
+      --shadow-soft: 0 12px 32px rgba(38, 37, 33, 0.04);
+      --grid-line: rgba(231, 225, 214, 0.4);
+      --article-bg: rgba(255, 253, 248, 0.7);
+      --article-shadow: var(--shadow-soft);
+      --glass-surface: rgba(255, 253, 248, 0.22);
+      --glass-edge: rgba(255, 255, 255, 0.4);
+      --glass-top: rgba(255, 255, 255, 0.7);
+      --glass-inset: rgba(255, 255, 255, 0.5);
+      --article-link-border: rgba(179, 90, 30, 0.35);
+      --article-link-hover-bg: rgba(179, 90, 30, 0.04);
+      --article-callout-bg: rgba(179, 90, 30, 0.06);
+      --article-hero-ink: #f8edd8;
+      --article-hero-muted: rgba(248, 237, 216, 0.78);
+    }
+  </style>
+</head>
+<body class="article-page">
+  <nav class="theme-dock" id="theme-dock" aria-label="Site controls">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+    </button>
+  </nav>
+
+  <article>
+    <figure class="article-hero">
+      <img src="/one-published/images/the-yesterday-test-cover.png" alt="The Yesterday Test cover art showing a painterly rocket launch structure with engineering annotations">
+      <figcaption class="article-hero-copy">
+        <span class="eyebrow">Technology · Society · May 2026</span>
+        <h1>The Yesterday Test</h1>
+        <p class="dek">Why the Timebound Sandbox could become the missing discipline of the agent era.</p>
+      </figcaption>
+    </figure>
+
+    <p>The great strength of classical machine learning was not only that it learned from data. It was that it could be run again against yesterday.</p>
+
+    <p>You could train on one period, validate on another, change the model, and know whether you had actually improved anything. A better loss curve was nice. A cleaner backtest was the real unlock. It turned model building from intuition into iteration.</p>
+
+    <p>Generative AI has partially lost that discipline. We can benchmark models. We can watch demos. We can run them on canned tasks. But the thing people increasingly want from 2026-era systems is not a one-shot answer. It is a research loop. Read the filings. Search the web. Call tools. Form a view. Decide. And the benefit of hindsight is deceivingly powerful. In that world, the crucial question is not whether the answer looks persuasive now. It is whether the agent could have done the work <em>before the outcome was known</em>.</p>
+
+    <p class="leadline">My view is that backtesting can become as important for agentic AI as it was for traditional ML, but only if we treat it as a training and systems problem. We still do not have a robust way to run this kind of time-boxed analysis today. The unlock is a <em>point-in-time stack</em>: a frozen environment, a leakage auditor, and an offline policy-improvement loop built on historical traces.</p>
+
+    <p>That is what makes the problem so practical. If we cannot reliably place an agent inside the historical world it is supposed to inhabit, then a great deal of current evaluation is weaker than it looks. A model that appears brilliant on a 2023 company analysis may simply be leaking 2024 facts from its weights. The same applies, of course, to current-day analysis that uses web search. Too often, we are evaluating forward-looking edges in environments that quietly expose later flags, whether from the weights, the retrieval environment, or the world around the run. Accepting recollection inside the forecast is leakage by another name.</p>
+
+    <p>In classical ML, we obsessed over temporal leakage. With agents, the same failure mode has become easier to hide. Yet, for agents making qualitative decisions at macro scope, that is the test that matters: could this system have done the work before the outcome was known?</p>
+
+    <h2>The familiar part</h2>
+
+    <p>The analogy to ordinary ML is real. In both cases, the core gift of backtesting is the same: it gives you many cheap failures before you pay for one live mistake.</p>
+
+    <p>That is why the idea is so powerful. If you want to build an investment agent, a diligence agent, or a research assistant, it is not enough to ask whether it can produce elegant prose. You want to know whether, on March 1st 2024, with only March 1st 2024 information, it would have found the right documents, surfaced the right uncertainties, and made a better call than your current workflow.</p>
+
+    <p>But this is also where the easy analogy ends. In classical ML, a time split mostly solved the problem. In LLMs, the model itself may already carry the answer. The future is in the weights, and the training process has optimized the system to use it.</p>
+
+    <p>An agent is not just scoring rows from a table. It is searching, retrieving, planning, calling tools, revising hypotheses, and increasingly expected to take actions that alter the very world it is reasoning about. The relevant input is no longer a static feature vector. It is an evolving environment. The consequential chain is much more consequential.</p>
+
+    <p>That makes leakage easier to miss and more deceptive when it happens. A benchmark can look historical while the retrieval layer serves a later page version – an agent can fail the yesterday test without anyone noticing.</p>
+
+    <div class="note">
+      <p><strong>The engineering target is stricter than archived search.</strong> A backtestable agent needs aligned boundaries across the stack: a model boundary, so the weights are frozen at time <em>T</em>; a corpus boundary, so tools expose only pre-cutoff material; a claim boundary, so reasoning steps can be checked for post-cutoff leakage; and a policy boundary, so the agent can actually be improved offline rather than merely inspected.</p>
+    </div>
+
+    <h2>What the research now says</h2>
+
+    <p>The evidence on leakage has become much sharper. ExAnte shows that frontier models routinely violate explicit temporal cutoffs.<sup id="ref1"><a href="#fn1">1</a></sup> Look-Ahead-Bench shows the same pattern in agentic finance: once you align evaluation windows to what the model could really have known, a surprising amount of apparent alpha evaporates.<sup id="ref2"><a href="#fn2">2</a></sup></p>
+
+    <p><em>Simulated Ignorance Fails</em> is useful not because readers need to be persuaded that prompting is weak, but because it clarifies the engineering requirement. Simulated ignorance does not recreate true ignorance. The gap is large — 52% in the paper's central comparison — and reasoning-tuned models often cheat more convincingly, not less.<sup id="ref3"><a href="#fn3">3</a></sup> So the question stops being whether a clever instruction can patch the issue and becomes how to build a stack that can actually time-box the run.</p>
+
+    <p>In other words, a proper point-in-time environment is not a nice-to-have. It is the missing method. Right now we do not have a robust alternative for asking what an agent could really have known at a given moment, so that capability has to be built into the system itself rather than inferred from a plausible-looking transcript.</p>
+
+    <p>There is also growing evidence that date-filtered retrieval by itself is not enough. A 2026 case study on retrospective forecasting found that standard date-constrained web search still leaked later information through updated pages, misleading timestamps, and side-channel cues. On their audit, at least one major leak appeared for 71% of Google questions and 81% of DuckDuckGo questions; the resulting contamination improved Brier score from 0.24 to 0.10, which is less a gain than a mirage.<sup id="ref4"><a href="#fn4">4</a></sup></p>
+
+    <p>This is where the newer work becomes interesting. TimeSPEC treats temporal validity as a claim-level verification problem. Instead of trusting a model to police itself, it decomposes a rationale into atomic claims, checks them against time-bounded evidence, and regenerates only the contaminated parts.<sup id="ref5"><a href="#fn5">5</a></sup> OracleProto moves one level outward, to the dataset and harness: admissible samples must fall after the model cutoff, tools are temporally masked, retrieved content is separately audited, and answer parsing is standardized, reducing residual leakage to around the 1% level.<sup id="ref6"><a href="#fn6">6</a></sup></p>
+
+    <p>The most important step, though, is post-training. TEMPO — Temporal Enforcement via Mode-separated Policy Optimization — treats leakage as a hard-gated reinforcement-learning objective, not a soft preference.<sup id="ref7"><a href="#fn7">7</a></sup> That design choice matters. If post-cutoff facts merely incur a mild penalty, the model will often accept a little cheating in exchange for a better-looking answer. TEMPO flips the priority. First eliminate leakage. Only then optimize performance.</p>
+
+    <figure>
+      <svg viewBox="0 0 520 320" width="100%" style="display:block;max-width:520px;margin:0 auto;overflow:visible">
+        <defs>
+          <marker id="arrowT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="var(--ink-muted)"></path>
+          </marker>
+        </defs>
+        <line x1="40" y1="260" x2="480" y2="260" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arrowT)"></line>
+        <text x="480" y="278" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--ink-muted)">TIME →</text>
+
+        <line x1="260" y1="40" x2="260" y2="260" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"></line>
+        <rect x="210" y="20" width="100" height="24" rx="3" fill="var(--accent)" fill-opacity="0.1" stroke="var(--ink)" stroke-width="1"></rect>
+        <text x="260" y="35" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--accent-dark)" font-weight="bold">CUTOFF (t_ref)</text>
+
+        <rect x="60" y="70" width="160" height="60" rx="0" fill="none" stroke="var(--ink)" stroke-width="1"></rect>
+        <text x="140" y="88" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--ink-muted)">TEMPORAL CONTAINMENT</text>
+        <text x="140" y="105" text-anchor="middle" font-family="'Lora', serif" font-size="12" fill="var(--ink)">Offline Scraped Corpus</text>
+        <text x="140" y="120" text-anchor="middle" font-family="'Lora', serif" font-size="11" fill="var(--ink-muted)">t ≤ t_ref</text>
+
+        <rect x="300" y="70" width="160" height="60" rx="0" fill="none" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5"></rect>
+        <text x="380" y="88" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--ink-muted)" opacity="0.55">TEMPORAL LEAKAGE</text>
+        <text x="380" y="105" text-anchor="middle" font-family="'Lora', serif" font-size="12" fill="var(--ink-muted)" opacity="0.55">Pre-training Data / Web</text>
+
+        <path d="M140,130 C140,180 200,180 230,180" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrowT)"></path>
+        <text x="180" y="165" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--accent)">Valid Facts</text>
+
+        <path d="M380,130 C380,180 320,180 290,180" fill="none" stroke="var(--ink-muted)" stroke-width="1.4" stroke-dasharray="2 2" stroke-opacity="0.4" marker-end="url(#arrowT)"></path>
+        <g transform="translate(335, 160)" opacity="0.55">
+          <line x1="-6" y1="-6" x2="6" y2="6" stroke="var(--ink-muted)" stroke-width="2"></line>
+          <line x1="6" y1="-6" x2="-6" y2="6" stroke="var(--ink-muted)" stroke-width="2"></line>
+        </g>
+        <text x="345" y="152" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="var(--ink-muted)" opacity="0.6">TEMPO Penalty</text>
+
+        <rect x="210" y="195" width="100" height="45" rx="0" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"></rect>
+        <text x="260" y="213" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="var(--ink)" font-weight="bold">AGENT LOOP</text>
+        <text x="260" y="228" text-anchor="middle" font-family="'Lora', serif" font-size="10" fill="var(--ink-muted)">Backtest Run</text>
+      </svg>
+      <p class="caption">The containment picture is simple: admissible evidence flows in from the left of the cutoff; memorized or retrieved future facts have to be blocked before they touch the run.</p>
+    </figure>
+
+    <h2>Why this could actually compound</h2>
+
+    <p>Once an agent can be run inside a clean historical sandbox, the next step is obvious: optimize the whole policy against many historical episodes.</p>
+
+    <p>This is where the comparison to traditional ML becomes strongest. The point of backtesting is not merely to score a model. It is to create an optimization surface. For agents working over changing public knowledge, that surface includes prompt structure, decomposition strategy, search depth, source selection, citation habits, stopping rules, and eventually parts of the model itself.</p>
+
+    <p>OREO is relevant here because it shows how offline reinforcement learning can assign credit inside long reasoning traces rather than only at the end.<sup id="ref8"><a href="#fn8">8</a></sup> DYSTIL is relevant for a different reason: it turns successful and unsuccessful trajectories into textual strategies, then folds those strategies back into the policy-improvement loop.<sup id="ref9"><a href="#fn9">9</a></sup> Neither paper solves temporal leakage on its own. What they do suggest is that once you have a trustworthy replay buffer, agent behavior becomes easier to analyze, compare, and improve systematically.</p>
+
+    <p>That matters most for deep-research systems operating in domains where the world keeps moving. Imagine a historical dataset of unresolved questions: companies before earnings shocks, clinical programs before readouts, policy debates before court decisions, acquisition rumors before confirmation, macro debates before inflation turns, or regulatory choices before their second-order effects become obvious. A research agent works the case using only contemporaneous materials. Its trace is stored. Later, once the outcome is known, you can score not just the final answer but the intermediate work:</p>
+
+    <ul>
+      <li>Did it retrieve the decisive documents?</li>
+      <li>Did it cite anything that was not yet knowable?</li>
+      <li>Did it stop too early or search too long?</li>
+      <li>Which reasoning steps correlated with better ex-post judgment?</li>
+    </ul>
+
+    <p>You can induce better research policies from historical traces, making a harder class of knowledge work more amenable to the kind of iteration that software agents already enjoy in code environments.</p>
+
+    <figure>
+      <svg viewBox="0 0 520 240" width="100%" style="display:block;max-width:520px;margin:0 auto;overflow:visible">
+        <line x1="54" y1="188" x2="484" y2="188" stroke="var(--ink)" stroke-width="1"></line>
+        <line x1="54" y1="48" x2="54" y2="188" stroke="var(--ink)" stroke-width="1"></line>
+        <line x1="236" y1="48" x2="236" y2="188" stroke="var(--ink-muted)" stroke-dasharray="4 4" stroke-width="1"></line>
+        <text x="236" y="36" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--ink-muted)">CUTOFF t₀</text>
+        <text x="36" y="55" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--ink-muted)">surprise</text>
+        <text x="484" y="207" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--ink-muted)">time →</text>
+
+        <path d="M54 168 C118 168, 182 165, 236 162 C290 160, 356 157, 484 152" fill="none" stroke="var(--ink-muted)" stroke-width="1.3" stroke-dasharray="4 3"></path>
+        <path d="M54 168 C118 168, 182 165, 236 162 C264 154, 285 102, 320 94 C366 82, 426 78, 484 74" fill="none" stroke="var(--ink)" stroke-width="2"></path>
+        <path d="M236 162 C264 154, 285 102, 320 94 C366 82, 426 78, 484 74 L484 152 C356 157, 290 160, 236 162 Z" fill="var(--accent)" fill-opacity="0.12"></path>
+
+        <text x="476" y="149" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--ink-muted)">leaky model</text>
+        <text x="476" y="70" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--ink)">clean point-in-time model</text>
+        <text x="330" y="123" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--accent)">audit gap</text>
+      </svg>
+      <p class="caption">A clean model should become more surprised after the cutoff. If it stays comfortable, it probably knows too much.</p>
+    </figure>
+
+    <h2>Why code got there first</h2>
+
+    <p>Code is the clearest counterexample to the claim that language models cannot be evaluated seriously. In software, we can usually construct a replayable historical world with unusual fidelity. The environment is versioned. Ground truth is imperfect, but often crisp enough to matter.</p>
+
+    <p>That is one reason code has become the domain where language models have come closest to fulfilling their early promise. It is not only that the models are good at syntax or APIs. It is that software is unusually backtestable.</p>
+
+    <p>The real world is harder in precisely the opposite way. Public information changes continuously. Human behavior shifts in response to news, incentives, and each other. It is much harder to prove whether the system would actually have helped us make a better decision before the outcome was known.</p>
+
+    <p>With more autonomous agents, the issue gets sharper still: one action changes the next state, the next decision is then made inside that changed state, and the chain can keep propagating for dozens of steps. You are evaluating a policy moving through time. The longer the horizon of the task, the greater the opportunity cost of not being able to place the system in a comparable time-boxed setting and induce the level of confidence these decisions often require.</p>
+
+    <p>That is exactly why replay matters so much. The hardest cases are not short loops like sending an email and then reacting to the reply. They are long-horizon judgments where the payoff arrives years later. While naturally trickier than code or more scientific scopes, we can at least preserve the messiness that existed then, see how the system reasons inside it, and test the output against what actually happened.</p>
+
+    <p>The value of that sandbox is not theatrical realism. It is epistemic trust. If we can follow the full trace of its reasoning and be confident that it is not borrowing anything from future time, then a good result starts to really mean something.</p>
+
+    <h2>Where the analogy breaks</h2>
+
+    <p>This is not a magic bridge from classical ML to autonomous agents.</p>
+
+    <p>First, many agents are not passive predictors. They intervene. Historical replay is therefore truest for read-heavy systems and roughest for write-heavy ones.</p>
+
+    <p>Second, the compute bill is uglier; not as a raw cost line, but as a change of mindset. Working toward rigorous replay by spending a lot of tokens on training runs over historical corpora that deliberately do not reflect the latest frontier of human (and AI-coauthored) knowledge feels less glamorous. This is also exactly where teams will be tempted to cut corners and let leakage back in.</p>
+
+    <p>So the right claim is not that backtesting will make LLM agents easy. It is that it will make them testable in a way many current agent evaluations are not. That is still a meaningful shift, especially for systems meant to search, synthesize, and decide under changing real-world conditions.</p>
+
+    <h2>What this would change</h2>
+
+    <p>If this works, the main gain is practical: teams could improve research and decision-support agents against something firmer than anecdotal confirmation.</p>
+
+    <p>We should borrow from science, where confidence is built by creating the most controlled environment available and observing the impact of introducing a new element. Social and institutional questions are human and irrational. But the methodological instinct is the same. If a system will be used to support consequential qualitative judgment, we should want evidence produced under real uncertainty.</p>
+
+    <p>I do not think achieving this step-change is inherently crazy hard. We need models that can be cut off at customizable knowledge dates — trained up to time <em>T</em>, then frozen. We need isolated, time-locked access to the web and public corpus that existed up to that same date, rather than the live web. And we need those two layers aligned, so the model can research only what was actually available then. Public web archives already span decades, which makes five- or ten-year historical windows a plausible starting point even if coverage remains patchy and uneven. The real frontier-model question is simpler: can the system be made to inhabit a historical world, rather than merely imitate one?</p>
+
+    <p>The past will never be a perfect stand-in for the future, and a backtest will never settle questions of judgment on its own. But if agents are to help operate inside evolving knowledge work, then point-in-time replay may be less a neat evaluation trick than a basic piece of epistemic infrastructure. And once that infrastructure exists, a sharper question gets unlocked. Can backtesting LLMs let us genuinely forecast how decisions propagate through evolving environments? Can we simulate not just answers, but the spread of consequences from policies, judgments, and interventions? That seems like the natural next question once we are finally able to ask yesterday's model what it would have done, sure it did not know today's outcome.</p>
+
+    <section class="footnotes">
+      <ol>
+        <li id="fn1">Yachuan Liu et al., <a href="https://aclanthology.org/2026.eacl-long.72/">“ExAnte: A Benchmark for Ex-Ante Inference in Large Language Models”</a> (EACL 2026). <a href="#ref1">↩</a></li>
+        <li id="fn2">Mostapha Benhenda, <a href="https://arxiv.org/pdf/2601.13770">“Look-Ahead-Bench”</a> (2026). <a href="#ref2">↩</a></li>
+        <li id="fn3"><a href="https://arxiv.org/html/2601.13717">“Simulated Ignorance Fails: A Systematic Study of LLM Behaviors on Forecasting Problems Before Model Knowledge Cutoff”</a> (2026). <a href="#ref3">↩</a></li>
+        <li id="fn4"><a href="https://arxiv.org/abs/2602.00758">“Temporal Leakage in Search-Engine Date-Filtered Web Retrieval: A Case Study from Retrospective Forecasting”</a> (2026). <a href="#ref4">↩</a></li>
+        <li id="fn5"><a href="https://arxiv.org/pdf/2602.17234">“Interpretable Temporal Contamination Detection in LLM Backtesting”</a> (TimeSPEC, 2026). <a href="#ref5">↩</a></li>
+        <li id="fn6"><a href="https://arxiv.org/abs/2605.03762">“OracleProto: A Reproducible Framework for Benchmarking LLM Native Forecasting via Knowledge Cutoff and Temporal Masking”</a> (2026). <a href="#ref6">↩</a></li>
+        <li id="fn7">Yuval Paleka et al., <a href="https://arxiv.org/html/2605.18843">“TEMPO: Temporal Enforcement via Mode-separated Policy Optimization for Trustworthy LLM Backtesting”</a> (2026). <a href="#ref7">↩</a></li>
+        <li id="fn8">Yifan Wang et al., <a href="https://aclanthology.org/2025.findings-acl.464.pdf">“Offline Reinforcement Learning for LLM Multi-step Reasoning”</a> (ACL Findings 2025). <a href="#ref8">↩</a></li>
+        <li id="fn9">Borui Wang, Kathleen McKeown, and Rex Ying, <a href="https://arxiv.org/html/2505.03209">“DYSTIL: Dynamic Strategy Induction with Large Language Models for Reinforcement Learning”</a> (2025). <a href="#ref9">↩</a></li>
+      </ol>
+    </section>
+
+    <p class="footer-link"><a href="/one-published/">Return to home</a></p>
+  </article>
+
+  <script src="scripts/theme.js"></script>
+</body>
+</html>

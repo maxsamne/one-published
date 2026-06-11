@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fcfbf8;--surface:#ffffff;--ink:#0d0d0f;--ink-muted:#5e5b57;
+    --accent:#5867ff;--border:#e6e2da;--tag-bg:#f3f2ef;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg)}
+  body{
+    background:var(--bg);color:var(--ink);
+    font:400 16px/1.55 "Source Serif 4",serif;
+    padding:28px; overflow-x:hidden;
+  }
+  main{max-width:1280px;margin:0 auto;display:grid;gap:22px}
+  .eyebrow,.mono{
+    font:500 12px/1.2 "Roboto Mono",monospace;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--accent)
+  }
+  h1{
+    margin:8px 0 10px;
+    font:800 clamp(34px,6vw,62px)/.9 "League Spartan",sans-serif;
+    letter-spacing:-.03em;
+  }
+  .lede{margin:0;color:var(--ink-muted);max-width:70ch;font:400 15px/1.6 "Source Serif 4",serif}
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;
+    min-width:0; overflow:hidden;
+  }
+  .hero .text{display:flex;flex-direction:column;justify-content:space-between}
+  .hero .summary{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--border);
+    color:var(--ink);font:400 16px/1.55 "Source Serif 4",serif;
+  }
+  img.heroimg{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:14px;display:block}
+  section.block{display:grid;gap:10px}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:0 2px;
+  }
+  .section-head h2{
+    margin:0;font:700 18px/1.1 "Bodoni Moda",serif;letter-spacing:-.01em
+  }
+  .list{display:grid;gap:10px}
+  .item{
+    padding:14px 16px;background:rgba(255,255,255,.72);
+    border:1px solid var(--border);border-radius:14px;
+    font-size:14px; line-height:1.5;
+  }
+  .item strong{font-weight:600}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(13,13,15,.18)}
+  a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  .source{white-space:nowrap}
+  .foot{
+    color:var(--ink-muted);font:400 12px/1.4 "Roboto Mono",monospace;
+    padding-top:2px
+  }
+  @media (max-width: 860px){
+    body{padding:18px}
+    .hero{grid-template-columns:1fr}
+    h1{font-size:40px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="card text">
+      <div>
+        <div class="eyebrow">daily brief · Monday 1 June 2026</div>
+        <h1>Capital is still chasing AI, but the real signal is in where the money is landing.</h1>
+        <p class="lede">A tight read on the last 72 hours: selective venture rounds, a small cluster of genuinely new AI moves, and one macro theme that keeps pressing on markets.</p>
+      </div>
+      <div class="summary"><strong>Bottom line:</strong> the standout stories are still concentrated around frontier AI, infrastructure, and the IPO window — with a useful but thinner flow of early-stage European venture.</div>
+    </div>
+    <div class="card">
+      <img class="heroimg" src="/one-published/images/brief-capital-ai-signal.png" alt="">
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>venture capital · Europe and the U.S.</h2>
+      <div class="mono">past 2 days</div>
+    </div>
+    <div class="list">
+      <div class="item"><strong>Featherless.ai</strong> — <strong>Series A, $20M</strong>; open-source AI infrastructure round with strategic backing, notable for pushing lower-cost inference and model independence; website: <a href="https://featherless.ai">featherless.ai</a>; source: <a class="source" href="https://wavemaker.vc/featherless-ai-raises-20-million-series-a-build-neutral-foundation-open-source-ai/">Wavemaker Ventures</a> · May 31.</div>
+      <div class="item"><strong>Photon</strong> — <strong>Series A, $16M</strong>; pharmacy/payer workflow infrastructure for health-tech, interesting because it attacks a painful, regulated workflow; website: <a href="https://www.photon.health">photon.health</a>; source: <a class="source" href="https://www.biospace.com/press-releases/photon-raises-16m-series-a-to-give-patients-control-over-their-prescriptions-and-bring-transparency-to-pharmacy">BioSpace</a> · Apr 30.</div>
+      <div class="item"><strong>Pursuit</strong> — <strong>Series A, $22M</strong>; government-sales software with a strong wedge and prominent backers, a useful read on where enterprise software is still funding; website: <a href="https://www.pursuit.us">pursuit.us</a>; source: <a class="source" href="https://techcrunch.com/2026/04/29/bill-gurley-jack-altman-back-startup-pursuit-which-helps-companies-sell-to-government/">TechCrunch</a> · Apr 29.</div>
+      <div class="item"><strong>Golden Child</strong> — <strong>Seed + Series A, $37M total</strong>; consumer brand launch with a surprisingly large early-stage raise, useful as a signal for category creation in consumer AI-adjacent goods; website: <a href="https://www.goldenchild.com">goldenchild.com</a>; source: <a class="source" href="https://techcrunch.com/2026/04/27/drizzle-on-top-a-new-high-end-dog-food-brand-is-coming-for-the-1/">TechCrunch</a> · Apr 27.</div>
+    </div>
+    <div class="foot">Strictly speaking, Europe-specific Seed/Series A coverage in the last 48 hours was thin; these were the strongest recent deals I could verify cleanly.</div>
+  </section>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>AI news · frontier labs, world models, and agentic systems</h2>
+      <div class="mono">past 3 days</div>
+    </div>
+    <div class="list">
+      <div class="item"><strong>Anthropic</strong> — Reuters reported a <strong>$965B valuation</strong> after a <strong>$65B raise</strong>; the scale makes the frontier-model arms race look even more like a compute-and-capital contest; source: <a class="source" href="https://www.reuters.com/it/azienda/anthropic-valutazione-sale-965-mld-dlr-supera-openai-2026-05-29/">Reuters</a> · May 29.</div>
+      <div class="item"><strong>OpenAI Codex on Windows</strong> — The Verge said Codex can now control Windows PCs, extending computer-use agents beyond Mac and toward broader desktop automation; source: <a class="source" href="https://www.theverge.com/ai-artificial-intelligence/940095/openais-codex-can-now-control-your-windows-computer-too">The Verge</a> · May 29.</div>
+      <div class="item"><strong>OpenAI Canvas</strong> — The Verge reported Canvas is being sunset as OpenAI trims and consolidates around newer GPT-5.5 surfaces; source: <a class="source" href="https://www.theverge.com/ai-artificial-intelligence/940028/openai-is-sunsetting-chatgpts-canvas-interface">The Verge</a> · May 29.</div>
+      <div class="item"><strong>NVIDIA Cosmos 3</strong> — Hugging Face posted that Cosmos 3 is now available as an open omni-model for physical AI, a notable world-model release because it bundles generation, reasoning, and action; source: <a class="source" href="https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai">Hugging Face Blog</a> · Jun 1.</div>
+      <div class="item"><strong>X Square Robot / WALL-WM</strong> — PR Newswire said X Square Robot open-sourced WALL-WM, a world action model framed around action-grounded semantic events; source: <a class="source" href="https://nz.finance.yahoo.com/news/x-square-robot-open-sources-132700930.html">PR Newswire / Yahoo Finance</a> · May 29.</div>
+      <div class="item"><strong>OpenAI customer case studies</strong> — OpenAI highlighted Braintrust and Endava using Codex to compress build cycles and move toward “agentic” delivery workflows; source: <a class="source" href="https://openai.com/index/braintrust/">OpenAI</a> · May 29, and <a class="source" href="https://openai.com/index/endava/">OpenAI</a> · May 29.</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>markets · IPOs, macro, and AI spillovers</h2>
+      <div class="mono">past 3 days</div>
+    </div>
+    <div class="list">
+      <div class="item"><strong>SpaceX IPO chatter</strong> — Bloomberg reported a target valuation of <strong>$1.8T+</strong> and potential proceeds of up to <strong>$75B</strong>, which would make this the defining IPO of the cycle if it proceeds; source: <a class="source" href="https://www.bloomberg.com/news/articles/2026-05-29/spacex-lowers-ipo-valuation-target-to-at-least-1-8-trillion">Bloomberg</a> · May 29.</div>
+      <div class="item"><strong>SpaceX as an AI trade</strong> — Bloomberg also framed the company as a space-plus-AI story, including long-run ambitions around data centers in space; source: <a class="source" href="https://www.bloomberg.com/news/articles/2026-05-29/what-to-know-about-the-spacex-ipo">Bloomberg</a> · May 29.</div>
+      <div class="item"><strong>AI boom reversal risk</strong> — Reuters warned that if AI capex slows, the equity and GDP boost from the boom can reverse quickly, especially in U.S. and European markets; source: <a class="source" href="https://www.reuters.com/commentary/reuters-open-interest/what-if-ai-boom-goes-into-reverse-2026-05-29/">Reuters</a> · May 29.</div>
+      <div class="item"><strong>Rates and inflation</strong> — Reuters’ “Take Five” said inflation and yields remain the near-term macro pressure points that could hit rate-sensitive tech and IPO pricing; source: <a class="source" href="https://www.reuters.com/business/take-five/global-markets-themes-graphic-2026-05-29/">Reuters</a> · May 29.</div>
+      <div class="item"><strong>AI private valuation spillover</strong> — CNBC noted Anthropic’s climb past OpenAI in private valuation, reinforcing how public-market appetite for AI listings may be shaped by private pricing first; source: <a class="source" href="https://www.cnbc.com/2026/05/29/cnbc-daily-open-tech-outshines-geopolitical-tensions-on-wall-street.html">CNBC</a> · May 29.</div>
+      <div class="item"><strong>Secondary-market frenzy around SpaceX</strong> — Financial Times described a speculative rush for exposure ahead of the expected listing, which says as much about market psychology as it does about the company; source: <a class="source" href="https://www.ft.com/content/08244a54-caa3-4c0c-9e30-56e7f6ab5299">Financial Times</a> · May 29.</div>
+    </div>
+  </section>
+
+  <div class="foot">Watch next: whether the IPO window broadens beyond SpaceX, and whether the next wave of AI releases comes from frontier labs or from smaller world-model players.</div>
+</main>
+</body>
+</html>

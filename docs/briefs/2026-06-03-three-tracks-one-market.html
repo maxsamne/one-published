@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;900&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Briefing</title>
+<style>
+  :root{
+    --bg:#080808;
+    --surface:#101010;
+    --surface-2:#141414;
+    --ink:#f0e4cf;
+    --muted:#8d877d;
+    --accent:#e6d1ac;
+    --border:#2a2a2a;
+    --tag-bg:#141414;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg)}
+  html{background:var(--bg)}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;
+    padding:24px;
+  }
+  main{max-width:1280px;margin:0 auto;display:grid;gap:20px}
+  .eyebrow{
+    font:700 11px/1 "Space Mono",ui-monospace,monospace;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .hero{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:18px;
+    align-items:stretch;
+  }
+  .hero-copy,.card{
+    background:var(--surface);
+    border:1px solid var(--border);
+  }
+  .hero-copy{padding:20px;min-width:0}
+  h1{
+    margin:10px 0 10px;
+    font:900 clamp(34px,5vw,72px)/.86 "Archivo Expanded",sans-serif;
+    letter-spacing:-.05em;
+    color:var(--accent);
+  }
+  .lede{margin:0;color:var(--muted);max-width:62ch}
+  .subtle{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    color:#c9bca7;
+    font-size:14px;
+  }
+  .hero-img{
+    background:var(--surface);
+    border:1px solid var(--border);
+    overflow:hidden;
+    min-width:0;
+  }
+  .hero-img img{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:260px;
+    object-fit:cover;
+  }
+  section.card{
+    padding:18px 18px 14px;
+    min-width:0;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:baseline;
+    margin-bottom:12px;
+  }
+  .section-head h2{
+    margin:0;
+    font:700 18px/1.1 "Sora",sans-serif;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .section-head .eyebrow{white-space:nowrap}
+  ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    gap:10px;
+  }
+  li{
+    padding:12px 0 0;
+    border-top:1px solid var(--border);
+    overflow-wrap:anywhere;
+  }
+  li:first-child{border-top:0;padding-top:0}
+  strong{color:var(--ink);font-weight:700}
+  a{
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px solid rgba(230,209,172,.35);
+  }
+  a:hover{border-bottom-color:var(--accent)}
+  .meta{color:var(--muted)}
+  .footer{
+    color:var(--muted);
+    font:400 11px/1.4 "Space Mono",ui-monospace,monospace;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding-top:2px;
+  }
+  .card{overflow:hidden}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width: 900px){
+    body{padding:16px}
+    .hero,.cols{grid-template-columns:1fr}
+    h1{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Europe + U.S. rounds / AI / macro · Wednesday June 3, 2026</div>
+      <h1>Three tracks, one market: capital, models, and the cost of both.</h1>
+      <p class="lede">The last two to three days were defined by a cluster of early-stage rounds in Europe and the U.S., a run of high-signal AI model and platform releases, and fresh evidence that AI capex and the IPO window are shaping the broader market.</p>
+      <div class="subtle">Most important read-through: frontier AI is becoming a balance-sheet and market-structure story, not just a product story.</div>
+    </div>
+    <div class="hero-img" aria-hidden="true">
+      <img src="/one-published/images/brief-three-tracks-one-market.png" alt="">
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Venture capital</h2>
+      <div class="eyebrow">past 2 days · early stage first</div>
+    </div>
+    <ul>
+      <li><strong>Focused Energy</strong> — <strong>$240M Series A</strong> for laser fusion in Darmstadt, one of the larger European deep-tech rounds of the week; website: <a href="https://www.focused-energy.co">focused-energy.co</a> — <span class="meta"><a href="https://techcrunch.com/2026/06/02/focused-energy-raises-whopping-240m-series-a-for-laser-powered-fusion-tech/">TechCrunch · Jun 2</a></span>.</li>
+      <li><strong>Invisix</strong> — <strong>€20M Seed</strong> out of Eindhoven, building soft X-ray metrology for semiconductor inspection; website: <a href="https://invisix.com">invisix.com</a> — <span class="meta"><a href="https://techfundingnews.com/amsl-invisix-20m-hitachi-ventures/">Tech Funding News · Jun 1</a></span>.</li>
+      <li><strong>ZeroDrift</strong> — <strong>$10M Seed</strong> in New York, aimed at checking and rewriting regulated communications before they go out; website: <a href="https://www.zerodrift.ai">zerodrift.ai</a> — <span class="meta"><a href="https://techcrunch.com/2026/06/02/zerodrift-raises-10-million-to-protect-ai-models-from-themselves/">TechCrunch · Jun 2</a></span>.</li>
+      <li><strong>Board</strong> — <strong>$20M Series A</strong> in New York, a physical-digital game console startup from Brynn Putnam; website: <a href="https://board.fun">board.fun</a> — <span class="meta"><a href="https://techcrunch.com/2026/06/02/board-the-new-game-startup-from-mirror-founder-brynn-putnam-raises-20m-has-already-sold-thousands/">TechCrunch · Jun 2</a></span>.</li>
+      <li><strong>Novellia</strong> — <strong>$18M Series A</strong> in New York, building patient-controlled medical records infrastructure; website: <a href="https://novellia.com">novellia.com</a> — <span class="meta"><a href="https://siliconangle.com/2026/06/02/novellia-raises-18m-scale-patient-controlled-medical-data-platform/">SiliconANGLE · Jun 2</a></span>.</li>
+      <li><strong>Twinco Capital</strong> — <strong>€15M Series B</strong> plus a <strong>€150M securitization facility</strong> in Amsterdam/Madrid, expanding purchase-order finance; website: <a href="https://www.twincocapital.com">twincocapital.com</a> — <span class="meta"><a href="https://techfundingnews.com/twinco-capital-co-founded-and-led-by-women-raises-e165m-to-institutionalise-purchase-order-finance-for-the-first-time/">Tech Funding News · Jun 2</a></span>.</li>
+    </ul>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <div class="section-head">
+        <h2>AI news</h2>
+        <div class="eyebrow">past 3 days · only novel</div>
+      </div>
+      <ul>
+        <li><strong>OpenAI Codex</strong> picked up plugins, in-place annotations, and a preview for shareable interactive apps, pushing it beyond a coding helper toward a more general work surface — <span class="meta"><a href="https://openai.com/index/codex-for-every-role-tool-workflow/">OpenAI · Jun 2</a></span>.</li>
+        <li><strong>OpenAI frontier models and Codex on AWS</strong> expanded enterprise distribution through Bedrock and GovCloud support, a clear procurement and deployment signal — <span class="meta"><a href="https://openai.com/index/openai-frontier-models-and-codex-are-now-available-on-aws/">OpenAI · Jun 1</a></span>.</li>
+        <li><strong>NVIDIA Cosmos 3</strong> launched as an open physical-AI foundation model aimed at world simulation and action generation, one of the week’s most interesting non-chat releases — <span class="meta"><a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA · May 31</a></span>.</li>
+        <li><strong>NVIDIA Alpamayo 2 Super</strong> is an open reasoning vision-language-action model for robotaxis, with the emphasis shifting to planning and meta-actions — <span class="meta"><a href="https://nvidianews.nvidia.com/news/nvidia-alpamayo-2-super-robotaxis">NVIDIA · May 31 / Jun 1</a></span>.</li>
+        <li><strong>MiniMax M3</strong> pushed a 1M-token context and native multimodality into frontier-coding territory, a serious challenge from an emerging player — <span class="meta"><a href="https://www.minimax.io/blog/minimax-m3">MiniMax · Jun 1</a></span>.</li>
+        <li><strong>Microsoft AI</strong> introduced seven in-house MAI models, including a reasoning model and a code model, signaling a more direct internal model strategy — <span class="meta"><a href="https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/">Microsoft AI · Jun 2</a></span>.</li>
+        <li><strong>Anthropic Project Glasswing</strong> expanded cybersecurity collaboration to about 150 new organizations, showing where controlled frontier-model deployment is heading first — <span class="meta"><a href="https://www.anthropic.com/news/expanding-project-glasswing">Anthropic · Jun 2</a></span>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Markets, macro, and IPOs</h2>
+        <div class="eyebrow">past 3 days · market impact</div>
+      </div>
+      <ul>
+        <li><strong>Anthropic confidentially filed for an IPO</strong>, a sign the AI listing window is still being tested and that public-market appetite for AI growth remains central — <span class="meta"><a href="https://www.bloomberg.com/news/articles/2026-06-01/anthropic-files-confidentially-for-ipo-as-claude-demand-surges">Bloomberg · Jun 1</a></span>.</li>
+        <li><strong>Alphabet plans to raise $80 billion for AI spending</strong>, underscoring that frontier-model infrastructure is now a capital-markets story as much as a tech story — <span class="meta"><a href="https://www.bloomberg.com/news/articles/2026-06-01/alphabet-to-raise-80-billion-in-equity-capital-for-ai-spending">Bloomberg · Jun 1</a></span>.</li>
+        <li><strong>SpaceX valuation talk</strong> continues to distort IPO expectations, with a potential listing large enough to instantly sit among the biggest U.S. public companies — <span class="meta"><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-06-02-2026/card/spacex-valuation-could-put-company-in-top-seven-by-market-cap-4L5cPJB6wsFRIAlDaOWt">WSJ · Jun 2</a></span>.</li>
+        <li><strong>Intel is trying to re-enter the AI chip race</strong>, another reminder that the AI infrastructure trade is broadening beyond Nvidia and now touches capex, semis, and industrial policy — <span class="meta"><a href="https://www.ft.com/content/1f12cfe2-d1b8-4987-bc39-83aa4e04b6f4">Financial Times · Jun 1</a></span>.</li>
+        <li><strong>Euro-area inflation rose to 3.2% in May</strong>, keeping pressure on rates, yields, and the broader risk backdrop for European tech and growth assets — <span class="meta"><a href="https://data.ecb.europa.eu/key-figures/inflation-and-other-prices/inflation">ECB Data Portal · Jun 2</a></span>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="footer">Next to watch: whether more AI names follow Anthropic toward the IPO market, and whether Europe’s early-stage deep-tech rounds keep printing at this size.</div>
+</main>
+</body>
+</html>
