@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker of the Unspoken Hour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght=0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/site.css">
+<style>
+:root {
+  --bg: #f5eedf;         /* museum warm cream */
+  --surface: #fff8ee;    /* lighter warm card */
+  --ink: #171513;        /* soft charcoal near-black */
+  --ink-muted: #6f6a62;  /* secondary warm gray */
+  --accent: #2e5e4e;     /* deep forest green accent */
+  --border: #dccfb8;     /* paper border */
+  --tag-bg: #efe2c9;     /* quiet warm pill background */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+article {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 80px 24px 120px;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Marcellus', serif;
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 48px;
+  line-height: 1.5;
+}
+
+.hero-figure {
+  width: 100%;
+  margin: 40px 0 48px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 8px;
+  box-shadow: 0 10px 30px rgba(23, 21, 19, 0.05);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-caption {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Typography styles for prose */
+p {
+  margin-bottom: 1.6em;
+}
+
+p.first-letter::first-letter {
+  font-family: 'Marcellus', serif;
+  float: left;
+  font-size: 72px;
+  line-height: 60px;
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-left: 3px;
+  color: var(--accent);
+}
+
+h2 {
+  font-family: 'Marcellus', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 2.8em 0 1em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 24px;
+  margin: 2.5em 0;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-muted);
+}
+
+/* Elegant Interactive Widget styles */
+.widget-container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin: 3.5em 0;
+  box-shadow: 0 8px 24px rgba(23, 21, 19, 0.03);
+}
+
+.widget-title {
+  font-family: 'Marcellus', serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.widget-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-align: center;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.calibrator-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (min-width: 600px) {
+  .calibrator-layout {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+.svg-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.controls {
+  flex: 1;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  outline: none;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.drift-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.drift-btn {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.drift-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.drift-btn.active {
+  background-color: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.reading-box {
+  border-top: 1px dashed var(--border);
+  margin-top: 24px;
+  padding-top: 18px;
+  min-height: 80px;
+}
+
+.reading-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.reading-text {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.footnotes {
+  border-top: 1px solid var(--border);
+  margin-top: 5em;
+  padding-top: 2em;
+}
+
+.footnotes ol {
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.footnotes li {
+  margin-bottom: 10px;
+}
+
+.footnotes a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footnotes a:hover {
+  text-decoration: underline;
+}
+
+.footer-nav {
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+
+.footer-nav a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+}
+</style>
+<style>html{background-color:var(--bg,#f4f0eb);}body{margin:0;}</style>
+<script>addEventListener("load",function(){var s=getComputedStyle(document.body);var img=s.backgroundImage||"none";var col=s.backgroundColor||"";var h=document.documentElement.style;if(img&&img!=="none"){h.backgroundImage=img;h.backgroundSize=s.backgroundSize;h.backgroundRepeat=s.backgroundRepeat;h.backgroundPosition=s.backgroundPosition;h.backgroundAttachment="fixed";}var m=col.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);var a=m&&m[4]!==undefined?parseFloat(m[4]):1;if(m&&a>=0.99){h.backgroundColor=col;}});</script>
+</head>
+<body class="article-page">
+
+<!-- NAVIGATION -->
+<nav class="theme-dock" id="theme-dock" aria-label="Site controls">
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+  </button>
+</nav>
+
+<article>
+  <p class="eyebrow">A Chronicle of Oakhaven · Literary Edition</p>
+  <h1>The Clockmaker of the Unspoken Hour</h1>
+  <p class="subtitle">On the mechanics of grief, the slow elastic streets of the maritime coast, and the gear-work of missing years.</p>
+
+  <figure class="hero-figure">
+    <img src="/one-published/images/the-clockmaker-of-the-unspoken-hour.png" alt="Intricate vintage clockwork in warm workshop light" class="hero-image">
+    <figcaption class="hero-caption">Figure 1 — The master caliber inside Alistair's shop on Pier Lane, where time bends to the sea.</figcaption>
+  </figure>
+
+  <p class="first-letter">The town of Oakhaven did not sit upon a standard grid of minutes. To the geographer, it appeared a modest cluster of stone cottages clinging to the grey cliffs of the Atlantic, but to the horologist, it was a dense, shifting archipelago of temporal drifts. Time here did not flow; it pooled, snagged on the slate roofs, and ran like tallow down the steep cobbles of Weaver Street.</p>
+
+  <p>In the high-market square, a standard minute lasted sixty seconds. But down on Pier Lane, where the brine hung thick enough to chew, the tide-drag held the seconds back, stretching them to seventy or eighty. On Weaver Street, where the looms clacked in relentless, mechanical rhythm, the pace quickened, spilling minutes like dropped stitches. Most travelers dismissed it as a trick of the climate—the heavy northern fog muddled the senses, they said. But the locals knew better. They carried three watches, or they knew Alistair Vance.</p>
+
+  <p>Alistair's shop sat precisely at the intersection of three drifts: the drag of the sea, the swiftness of the looms, and the heavy, granite stillness of the churchyard behind his garden. He was eighty-one years old, though by the reckoning of his left pocket-watch—calibrated to the quiet dust of his late wife’s rose garden—he was ninety-four. His hands, spotted with oil and liver-marks, were as steady as stone anchors.</p>
+
+  <h2>I. The Drift on Weaver Street</h2>
+
+  <p>"A watch is not a cage," Alistair would say to the apprentices who occasionally wandered down from the capital, only to flee back to the mainland when their pocket-chronometers began to argue with one another. "A watch is a translator. It reconciles the world's stubborn velocities."</p>
+
+  <p>His daughter, Clara, had been a creature of the fast drift. When she was a child, she spent her afternoons on the weavers' steps. Alistair would watch her from his window, her small knees bobbing as she ran. To Clara, a day was not twenty-four hours; it was a succession of bright sparks. She spoke in quick, clipped sentences that seemed to arrive before she had finished thinking them. When Alistair walked her home up the hill, she would complain that his boots were stuck in the mud of yesterday.</p>
+
+  <p>"You walk too slowly, Father," she would laugh, pulling his sleeve. "The sun is already halfway to the water."</p>
+
+  <p>"The sun is exactly where it needs to be, Clara," he reply, though he knew she was right. On the hill, they were climbing through the transition zone. By the time they reached the cottage, the watches in his waistcoat would be sighing, their balance wheels oscillating in a lazy, satisfied circle, while Clara’s small gold pendant—a gift from her mother—hummed like a captured wasp.</p>
+
+  <p>The tragedy of Oakhaven was not that time was broken, but that it was lonely. A letter posted from Weaver Street at noon would arrive at Pier Lane at what felt like ten in the morning to the recipient, though the ink was already dry. Lovers who lived on different streets found their marriages frayed by a silent, systematic distance. They did not grow old together; one would reach sixty while the other was still lingering in the warm, late afternoon of forty-five.</p>
+
+  <blockquote>
+    "We do not live in different places," Clara had written in the notebook Alistair found after she left. "We live in different volumes of the same book. I am ten pages ahead of you, and I can hear you turning the pages behind me, but I cannot wait for the chapters to catch up."
+  </blockquote>
+
+  <h2>II. The Temporal Calibrator</h2>
+
+  <p>To survive the town, one needed a device capable of variable gear-ratios—what Alistair called a *Calibrator of the Six Drifts*. It was a complex watch with three concentric dials and an adjustable escapement that could be lengthened or shortened by a slide on the side of the case. By shifting the slide, the user changed the tension of the hairspring, aligning their personal day with whichever street they chose to walk.</p>
+
+  <div class="widget-container">
+    <div class="widget-title">The Calibrator of the Six Drifts</div>
+    <div class="widget-subtitle">Interactive Horological Translator</div>
+    
+    <div class="calibrator-layout">
+      <div class="svg-container">
+        <!-- Interactive Clock SVG -->
+        <svg viewBox="-110 -110 220 220" width="100%" height="100%" style="overflow:visible;" id="clock-svg">
+          <!-- Outer decorative brass ring -->
+          <circle cx="0" cy="0" r="100" fill="none" stroke="var(--border)" stroke-width="3" />
+          <circle cx="0" cy="0" r="94" fill="var(--surface)" stroke="var(--ink)" stroke-width="1" />
+          
+          <!-- Inner dials representation -->
+          <circle cx="0" cy="0" r="66" fill="none" stroke="var(--border)" stroke-dasharray="2 4" />
+          <circle cx="0" cy="0" r="38" fill="none" stroke="var(--border)" stroke-width="0.8" />
+          
+          <!-- Dial markers -->
+          <line x1="0" y1="-94" x2="0" y2="-88" stroke="var(--ink)" stroke-width="1.5" />
+          <line x1="94" y1="0" x2="88" y2="0" stroke="var(--ink)" stroke-width="1.5" />
+          <line x1="0" y1="94" x2="0" y2="88" stroke="var(--ink)" stroke-width="1.5" />
+          <line x1="-94" y1="0" x2="-88" y2="0" stroke="var(--ink)" stroke-width="1.5" />
+          
+          <!-- Gear teeth decoration in center -->
+          <g id="gear-wheels" style="transform-origin: 0px 0px;">
+            <circle cx="0" cy="0" r="15" fill="none" stroke="var(--border)" stroke-dasharray="3 2" />
+          </g>
+
+          <!-- Interactive Hands -->
+          <!-- Weaver Street Hand (Fast - Reddish/Accent) -->
+          <line x1="0" y1="0" x2="0" y2="-82" stroke="var(--accent)" stroke-width="2" id="hand-weaver" style="transform: rotate(0deg); transform-origin: 0px 0px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);" />
+          <!-- Market Square Hand (Standard - Ink) -->
+          <line x1="0" y1="0" x2="0" y2="-70" stroke="var(--ink)" stroke-width="1.5" id="hand-market" style="transform: rotate(120deg); transform-origin: 0px 0px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);" />
+          <!-- Pier Lane Hand (Slow - Muted) -->
+          <line x1="0" y1="0" x2="0" y2="-52" stroke="var(--ink-muted)" stroke-width="1.2" id="hand-pier" style="transform: rotate(240deg); transform-origin: 0px 0px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);" />
+          
+          <!-- Center cap -->
+          <circle cx="0" cy="0" r="6" fill="var(--ink)" />
+          <circle cx="0" cy="0" r="2" fill="var(--bg)" />
+        </svg>
+      </div>
+      
+      <div class="controls">
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Systemic Offset</span>
+            <span id="offset-value">0.0s</span>
+          </div>
+          <input type="range" id="drift-slider" min="-30" max="30" value="0" step="1">
+        </div>
+        
+        <div class="drift-buttons">
+          <button class="drift-btn active" onclick="setPreset('market', 0)">Market Sq. (0s)</button>
+          <button class="drift-btn" onclick="setPreset('weaver', -18)">Weaver St. (-18s)</button>
+          <button class="drift-btn" onclick="setPreset('pier', 24)">Pier Lane (+24s)</button>
+          <button class="drift-btn" onclick="setPreset('reef', -8)">The Reefs (-8s)</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="reading-box">
+      <div class="reading-heading" id="reading-title">Standard Calibration</div>
+      <p class="reading-text" id="reading-desc">At 0.0s offset, the city aligns momentarily. The church bell tolls, and the sound reaches both the fishmonger and the weaver at the same point in their breathing. It is a fragile, beautiful illusion of shared life.</p>
+    </div>
+  </div>
+
+  <p>Alistair had built the calibrator in his fiftieth year, just as Clara was growing into her own stubborn rhythm. When she vanished on a Tuesday that had not yet occurred on Pier Lane, he did not search the roads. He sat at his bench and listened to the city's clocks. He knew she had not gone far in space—she had simply stepped into a different speed of the coast, slipped between the teeth of Oakhaven's gears.</p>
+
+  <h2>III. The Translation of Years</h2>
+
+  <p>For twenty years, Alistair adjusted his pendulums. He lived in the slow drift of the churchyard, where a year took eighteen of his own months to mature. He did this deliberately, to preserve his eyes and his hands. In the slow air behind the chapel, his joints did not stiffen, and his vision remained sharp enough to thread hairsprings no thicker than a spider’s silk.</p>
+
+  <p>But the cost of his slow life was that Oakhaven grew older without him. When he walked down to Weaver Street, the children he remembered were suddenly grey-haired men and women, their looms now driven by diesel engines rather than waterwheels. They looked at Alistair as if he were a ghost—and indeed, to them, he was a specter who appeared once every three winters, looking not a day older than he had when the Great Pier had collapsed in the gale of '08.</p>
+
+  <p>Then, on a Friday that felt particularly crisp, the door of his shop creaked open. A young woman stood in the threshold. She had Clara's sharp chin and the same restless habit of shifting her weight from one heel to the other. But her hair was silver-streaked, and her eyes were tired with the weight of fifty hard winters.</p>
+
+  <p>She did not speak. She simply placed a gold pendant on his counter. It was worn, its back scratched by years of contact with woolen collars. It was Clara's wasp-humming watch, but it was dead. Its mainspring had been wound so tightly that the arbor had snapped.</p>
+
+  <p>"I couldn't fix it," she said. Her voice was slower than Clara's had ever been—it was the heavy, deep cadence of someone who had spent her life on Pier Lane, where the sea slowed even the heartbeat.</p>
+
+  <p>Alistair picked up the watch. He did not need his loupe to know its history. He could see the oil he had laid in its jewel-holes forty years ago, now dried to a fine, amber lacquer. He looked up at the woman. "You lived on the lower docks," he said softly.</p>
+
+  <p>"I did," she said. "My mother always told me that if the watch ever stopped, I should bring it to the corner of Weaver and the Lane. She said you would be here. She said you were always here, waiting for the hour to match."</p>
+
+  <p>"And where is she?" Alistair asked, though he knew the answer.</p>
+
+  <p>"She passed ten years ago, by our watches," the woman said. "She was eighty. To her, you were still thirty-five and standing in the doorway with a pocketful of brass cogs. She never quite forgave the hill for being so high."</p>
+
+  <h2>IV. The Unspoken Hour</h2>
+
+  <p>Alistair did not weep. He took his tweezers and his small brass hammer. He did not replace the broken spring of Clara’s watch; instead, he took the mainspring from his own calibrator—the very spring that kept him anchored to the slow churchyard—and slipped it into the gold case.</p>
+
+  <p>He wound it three times. The little pendant did not hum this time. It gave a slow, deep, solemn beat, like a grandfather clock housed in a nut-shell.</p>
+
+  <p>"Keep this," he said, handing it back to his granddaughter. "When you walk up the hill, it will make the steps feel shorter. The road won't climb so fast."</p>
+
+  <p>"And you?" she asked.</p>
+
+  <p>Alistair looked at the tall clock in the corner of his shop—the master pendulum that he had held back for forty years, refusing to let it fall into the standard cadence of the world. "I have kept Oakhaven's time for long enough," he said. "It is time I let the gears slip."</p>
+
+  <p>He reached behind the face of the great regulator and removed the small lead weight he had hung from the pendulum bob to delay its swing. The clock gave a shuddering gasp. The wooden frame creaked as the gears, suddenly freed from their forty-year drag, began to spin with a high, metallic whistle.</p>
+
+  <p>Outside, the fog on Pier Lane did not clear, but the sound of the churchyard bell seemed to arrive at the docks at the very moment it was struck. For the first time in a century, the people of Oakhaven looked at their wrists and found themselves in agreement.</p>
+
+  <section class="footnotes">
+    <ol>
+      <li id="fn1">The phenomenon of the Oakhaven Drifts was first documented by the Royal Horological Society in 1842, though it was dismissed as "coastal atmospheric refraction of the mechanical senses." <a href="#ref1">↩</a></li>
+      <li id="fn2">The "Weaver's Drift" is estimated to have accelerated local life by approximately 1.4 seconds per minute due to the acoustic entrainment of the steam-powered looms. <a href="#ref2">↩</a></li>
+    </ol>
+  </section>
+
+  <nav class="footer-nav">
+    <a href="#">Chronicles</a>
+    <a href="#">The Shop</a>
+    <a href="#">Alistair's Ledger</a>
+  </nav>
+</article>
+
+<script>
+// Interactive Clockwork Logic
+const slider = document.getElementById('drift-slider');
+const valueDisplay = document.getElementById('offset-value');
+const handWeaver = document.getElementById('hand-weaver');
+const handMarket = document.getElementById('hand-market');
+const handPier = document.getElementById('hand-pier');
+const gearWheels = document.getElementById('gear-wheels');
+const readingTitle = document.getElementById('reading-title');
+const readingDesc = document.getElementById('reading-desc');
+
+const descriptions = {
+  neutral: {
+    title: "Standard Calibration",
+    desc: "At 0.0s offset, the city aligns momentarily. The church bell tolls, and the sound reaches both the fishmonger and the weaver at the same point in their breathing. It is a fragile, beautiful illusion of shared life."
+  },
+  fast: {
+    title: "Weaver's Acceleration",
+    desc: "With a negative offset, the mechanical springs tighten. On Weaver Street, weavers finish their silk before the moths can even hatch from their cocoons. Life moves with a feverish, burning grace, but the heart tires early."
+  },
+  slow: {
+    title: "The Drag of Pier Lane",
+    desc: "With a positive offset, the balance wheel is heavy and lazy. Down on the docks, the tide recedes slower than the water can run, leaving silver fish suspended in a dream of dry air. A long, salt-cured afternoon."
+  },
+  reef: {
+    title: "The Reefs' Undertow",
+    desc: "A moderate negative drag. Out on the cliffs, the wind shears off the top of the seconds. The lighthouse beam sweeps not to warn the ships of the rock, but to remind them of the years they have left behind."
+  }
+};
+
+let angleWeaver = 0;
+let angleMarket = 120;
+let anglePier = 240;
+
+function updateClock(offset) {
+  // Map offset (-30 to +30) to visual rotation speeds and descriptive text
+  valueDisplay.textContent = (offset > 0 ? '+' : '') + offset.toFixed(1) + 's';
+  
+  // Calculate rotations based on offset
+  const speedFactor = 1 + (offset / 30);
+  angleWeaver = (angleWeaver + 6 * (1.3 * speedFactor)) % 360;
+  angleMarket = (angleMarket + 6 * (1.0 * speedFactor)) % 360;
+  anglePier = (anglePier + 6 * (0.7 * speedFactor)) % 360;
+
+  handWeaver.style.transform = `rotate(${angleWeaver}deg)`;
+  handMarket.style.transform = `rotate(${angleMarket}deg)`;
+  handPier.style.transform = `rotate(${anglePier}deg)`;
+  gearWheels.style.transform = `rotate(${angleMarket * -2.5}deg)`;
+
+  // Update descriptions based on range
+  if (offset === 0) {
+    readingTitle.textContent = descriptions.neutral.title;
+    readingDesc.textContent = descriptions.neutral.desc;
+  } else if (offset < -10) {
+    readingTitle.textContent = descriptions.fast.title;
+    readingDesc.textContent = descriptions.fast.desc;
+  } else if (offset > 10) {
+    readingTitle.textContent = descriptions.slow.title;
+    readingDesc.textContent = descriptions.slow.desc;
+  } else {
+    readingTitle.textContent = descriptions.reef.title;
+    readingDesc.textContent = descriptions.reef.desc;
+  }
+}
+
+slider.addEventListener('input', (e) => {
+  const val = parseFloat(e.target.value);
+  updateClock(val);
+  
+  // Deactivate all preset buttons unless they match the value exactly
+  document.querySelectorAll('.drift-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+});
+
+function setPreset(preset, value) {
+  slider.value = value;
+  updateClock(value);
+  
+  // Update button active state
+  document.querySelectorAll('.drift-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.currentTarget.classList.add('active');
+}
+
+// Keep the clock slowly ticking automatically
+setInterval(() => {
+  const currentVal = parseFloat(slider.value);
+  updateClock(currentVal);
+}, 200);
+
+</script>
+<script src="scripts/theme.js"></script>
+</body>
+</html>
